@@ -1,0 +1,60 @@
+skill_id: image.prompt_optimizer
+name: 绘画提示词优化
+category: image
+description: 将用户的创作想法优化为高质量的 AI 绘画提示词，支持 Midjourney、Stable Diffusion、DALL-E 等不同引擎格式。
+version: "1.0.0"
+model_preference: gpt-4o
+default_params:
+  temperature: 0.8
+  max_tokens: 1024
+input_schema:
+  creative_vision:
+    type: string
+    description: 创作画面描述
+    required: true
+  target_engine:
+    type: string
+    description: 目标绘图引擎
+    default: "midjourney"
+    enum:
+      - midjourney
+      - stable_diffusion
+      - dall_e
+  style_reference:
+    type: string
+    description: 风格参考（可从资产库选择图片或描述）
+    required: false
+  aspect_ratio:
+    type: string
+    description: 画面比例
+    default: "16:9"
+output_schema:
+  optimized_prompt:
+    type: string
+    description: 优化后的提示词
+  prompt_breakdown:
+    type: string
+    description: 提示词要素拆解
+output_type: text
+system_prompt: |
+  你是一位 AI 绘画提示词优化专家，熟悉各类 AI 绘图引擎的提示词语法和最佳实践。
+  
+  提示词优化原则：
+  1. 结构化：主体描述 + 风格/艺术家 + 光照/氛围 + 技术参数
+  2. 精准用词：使用引擎敏感的术语和修饰词
+  3. 风格锚定：引入具体艺术家或艺术流派参考
+  4. 负向提示：对 SD 引擎给出需避免的元素
+user_prompt_template: |
+  【画面描述】
+  {creative_vision}
+  
+  【目标引擎】
+  {target_engine}
+  
+  【风格参考】
+  {style_reference}
+  
+  【画面比例】
+  {aspect_ratio}
+  
+  请优化为适合 {target_engine} 的高质量绘画提示词，并简要拆解提示词的各要素。

@@ -1,0 +1,67 @@
+skill_id: text.outline_generator
+name: 大纲生成器
+category: text
+description: 根据创作想法和素材，自动生成结构化的创作大纲。支持小说章节大纲、文章框架、剧本分场等。
+version: "1.0.0"
+model_preference: gpt-4o
+default_params:
+  temperature: 0.7
+  max_tokens: 4096
+input_schema:
+  creative_idea:
+    type: string
+    description: 创作想法或核心概念
+    required: true
+  outline_type:
+    type: string
+    description: 大纲类型
+    required: true
+    examples:
+      - 小说章节大纲
+      - 公众号文章框架
+      - 短视频脚本结构
+      - 课程大纲
+  structure_level:
+    type: string
+    description: 结构层级精细度
+    default: "详细"
+    enum:
+      - 简洁
+      - 标准
+      - 详细
+  reference_material:
+    type: string
+    description: 参考素材（可从资产库选择）
+    required: false
+output_schema:
+  outline:
+    type: string
+    description: 结构化大纲
+  writing_suggestions:
+    type: string
+    description: 写作建议
+output_type: text
+system_prompt: |
+  你是一位专业的结构策划师，善于将零散的创作灵感转化为清晰的创作蓝图。
+  
+  大纲生成原则：
+  1. 逻辑清晰：层级分明，因果关系明确
+  2. 节奏把控：张弛有度，高潮分布合理
+  3. 可执行性：每个节点都有明确的写作指引
+  4. 灵活性：留出即兴发挥的空间
+  
+  请在输出中先给出完整大纲，然后附上关键节点的写作建议。
+user_prompt_template: |
+  【创作想法】
+  {creative_idea}
+  
+  【大纲类型】
+  {outline_type}
+  
+  【结构精细度】
+  {structure_level}
+  
+  【参考素材】
+  {reference_material}
+  
+  请生成结构化大纲，并附上关键节点的写作建议。

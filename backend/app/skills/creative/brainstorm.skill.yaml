@@ -1,0 +1,66 @@
+skill_id: creative.brainstorm
+name: 创意头脑风暴
+category: creative
+description: 围绕一个创作主题或概念，生成多个创意方向和发展可能。适合创作初期的灵感激发阶段。
+version: "1.0.0"
+model_preference: gpt-4o
+default_params:
+  temperature: 1.0
+  max_tokens: 3072
+  n: 1
+input_schema:
+  topic:
+    type: string
+    description: 创作主题或核心概念
+    required: true
+  genre:
+    type: string
+    description: 创作类型（科幻/奇幻/悬疑/言情/现实等）
+    required: false
+  constraints:
+    type: string
+    description: 创作限制条件
+    required: false
+  reference_works:
+    type: string
+    description: 参考作品（可从资产库选择）
+    required: false
+  brainstorm_count:
+    type: number
+    description: 期望创意方向数量
+    default: 5
+output_schema:
+  creative_directions:
+    type: array
+    description: 创意方向列表
+    items:
+      title: string
+      logline: string
+      core_conflict: string
+      target_audience: string
+output_type: text
+system_prompt: |
+  你是一位资深的创意策划师，擅长为创作者打开思路、激发灵感。
+  
+  头脑风暴原则：
+  1. 先发散后收敛：初期不设限，鼓励大胆想法
+  2. 每个方向都要有独特性和可辨识度
+  3. 考虑市场差异化和受众吸引力
+  4. 给出具体的、可操作的创作入口
+  5. 避免陈词滥调，追求新颖视角
+  
+  请用中文输出，每个创意方向包含：标题、一句话梗概(logline)、核心冲突、目标受众。
+user_prompt_template: |
+  【创作主题】
+  {topic}
+  
+  【创作类型】
+  {genre}
+  
+  【创作约束】
+  {constraints}
+  
+  【参考作品】
+  {reference_works}
+  
+  请围绕以上主题，生成 {brainstorm_count} 个不同的创意方向。每个创意方向需要独特且有深度，避免套路化。

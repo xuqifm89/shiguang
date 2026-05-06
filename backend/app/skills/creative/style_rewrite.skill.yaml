@@ -1,0 +1,61 @@
+skill_id: creative.style_rewrite
+name: 风格改写
+category: creative
+description: 将文本改写成指定的文学风格，支持鲁迅体、村上春树体、古龙体等多种风格迁移。
+version: "1.0.0"
+model_preference: gpt-4o
+default_params:
+  temperature: 0.9
+  max_tokens: 4096
+input_schema:
+  source_text:
+    type: string
+    description: 待改写原文（可从资产库选择）
+    required: true
+  target_style:
+    type: string
+    description: 目标风格描述
+    required: true
+    examples:
+      - 鲁迅式的冷峻讽刺
+      - 村上春树的疏离感
+      - 古龙武侠的简洁凌厉
+      - 张爱玲的华丽苍凉
+  style_sample:
+    type: string
+    description: 目标风格范文（可从资产库选择）
+    required: false
+  preserve_elements:
+    type: string
+    description: 需要保留的元素
+    required: false
+output_schema:
+  rewritten_text:
+    type: string
+    description: 改写后的文本
+  style_analysis:
+    type: string
+    description: 风格要点分析
+output_type: text
+system_prompt: |
+  你是一位文学风格迁移专家，精通各种文学风格的叙事特点和语言特征。
+  
+  改写要求：
+  1. 保持原文的核心信息和情感基调
+  2. 彻底转换为目标风格的叙事方式
+  3. 模仿目标作家的用词习惯、句式结构和修辞手法
+  4. 改写后的文本应自然流畅，不露痕迹
+user_prompt_template: |
+  【待改写原文】
+  {source_text}
+  
+  【目标风格】
+  {target_style}
+  
+  【风格范文参考】
+  {style_sample}
+  
+  【需保留元素】
+  {preserve_elements}
+  
+  请将原文改写成目标风格，然后简要分析改写中应用的风格要点。

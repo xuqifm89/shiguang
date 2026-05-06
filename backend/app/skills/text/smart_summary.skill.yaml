@@ -1,0 +1,52 @@
+skill_id: text.smart_summary
+name: 智能摘要
+category: text
+description: 对长文本进行智能摘要提取，可选择不同摘要风格。支持关键要点、故事梗概、金句提炼等模式。
+version: "1.0.0"
+model_preference: gpt-4o
+default_params:
+  temperature: 0.3
+  max_tokens: 2048
+input_schema:
+  source_text:
+    type: string
+    description: 待摘要文本（可从资产库选择）
+    required: true
+  summary_style:
+    type: string
+    description: 摘要风格
+    default: "关键要点"
+    enum:
+      - 关键要点
+      - 故事梗概
+      - 金句提炼
+      - 学术摘要
+      - 一句话总结
+  max_length:
+    type: number
+    description: 摘要最大字数
+    default: 500
+output_schema:
+  summary:
+    type: string
+    description: 摘要结果
+output_type: text
+system_prompt: |
+  你是一位专业的文本分析专家，擅长从长文本中提取核心信息。
+  
+  摘要原则：
+  1. 准确：忠实原文，不添加原文没有的信息
+  2. 精炼：去除冗余，保留精华
+  3. 结构化：根据摘要风格组织信息呈现方式
+  4. 可读性：摘要本身应是一段完整的、可独立阅读的文本
+user_prompt_template: |
+  【待摘要文本】
+  {source_text}
+  
+  【摘要风格】
+  {summary_style}
+  
+  【字数限制】
+  不超过 {max_length} 字。
+  
+  请按指定的摘要风格，提取原文核心信息。

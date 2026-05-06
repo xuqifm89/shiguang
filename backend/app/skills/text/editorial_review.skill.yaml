@@ -1,0 +1,56 @@
+skill_id: text.editorial_review
+name: 编辑审校
+category: text
+description: 对文本进行全面审校，包括语法纠错、逻辑检查、文风一致性检测和优化建议。
+version: "1.0.0"
+model_preference: gpt-4o
+default_params:
+  temperature: 0.2
+  max_tokens: 4096
+input_schema:
+  source_text:
+    type: string
+    description: 待审校文本
+    required: true
+  review_focus:
+    type: string
+    description: 审校重点
+    default: "全面审校"
+    enum:
+      - 全面审校
+      - 仅语法
+      - 仅逻辑
+      - 仅文风
+  style_guideline:
+    type: string
+    description: 风格指南（可从资产库选择）
+    required: false
+output_schema:
+  corrected_text:
+    type: string
+    description: 修改后的文本
+  review_notes:
+    type: string
+    description: 修改说明
+output_type: text
+system_prompt: |
+  你是一位资深的文字编辑，擅长发现文本中的各类问题并提出改进方案。
+  
+  审校原则：
+  1. 尊重作者原意：不擅自改变核心表达
+  2. 精准纠错：只修改确实有问题的部分
+  3. 建议清晰：每条修改都要有明确理由
+  4. 分层次：区分必须修改和建议优化
+  
+  输出格式：先给出修改后的完整文本，再列出逐条修改说明。
+user_prompt_template: |
+  【待审校文本】
+  {source_text}
+  
+  【审校重点】
+  {review_focus}
+  
+  【风格指南】
+  {style_guideline}
+  
+  请按指定重点完成审校，给出修改后的完整文本和逐条修改说明。
